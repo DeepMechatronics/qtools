@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bulk URL Opener</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Bulk Link Opener</h2>
+
+    <p>Enter one URL per line:</p>
+
+    <textarea id="urls" placeholder="https://example.com
+https://google.com
+https://github.com"></textarea>
+
+    <br>
+
+    <button onclick="openLinks()">Open All Links</button>
+
+    <script>
+        function openLinks() {
+            const text = document.getElementById('urls').value;
+
+            const links = text
+                .split('\n')
+                .map(link => link.trim())
+                .filter(link => link.length > 0);
+
+            links.forEach((link, index) => {
+                setTimeout(() => {
+                    window.open(link, '_blank');
+                }, index * 300);
+            });
+        }
+    </script>
+
+</body>
+</html>
